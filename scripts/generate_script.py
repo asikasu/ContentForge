@@ -2,14 +2,11 @@ import google.generativeai as genai
 from dotenv import load_dotenv
 import os
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 load_dotenv()
 
-print("API KEY =", os.getenv("GEMINI_API_KEY"))
-
-genai.configure(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
-
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 response = model.generate_content(
@@ -25,14 +22,12 @@ response = model.generate_content(
 )
 
 script = response.text
-
 print(script)
 
-os.makedirs("output", exist_ok=True)
+output_path = os.path.join(BASE_DIR, "output", "script.txt")
+os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
-with open(
-    "output/script.txt",
-    "w",
-    encoding="utf-8"
-) as f:
+with open(output_path, "w", encoding="utf-8") as f:
     f.write(script)
+
+print(f"Script saved to: {output_path}")

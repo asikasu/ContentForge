@@ -1,0 +1,6 @@
+google-generativeai
+edge-tts
+moviepy
+internetarchive
+python-dotenv
+requests
