@@ -2,6 +2,10 @@ venv/
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+.yt_token.json
+client_secret.json
 output/
 assets/bg_videos/*.mp4
 *.log

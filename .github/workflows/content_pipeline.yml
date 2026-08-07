@@ -1,0 +1,63 @@
+name: ContentForge Pipeline
+
+on:
+  schedule:
+    # Mongolia (UTC+8): 09:00, 14:00, 20:00 local = 01:00, 06:00, 12:00 UTC
+    - cron: "0 1,6,12 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many videos to generate"
+        required: false
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contentforge-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Generate & Upload to YouTube
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create .env from secrets
+        run: |
+          cat > .env <<'EOF'
+          GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY=${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY=${{ secrets.PIXABAY_API_KEY }}
+          IA_ACCESS_KEY=${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY=${{ secrets.IA_SECRET_KEY }}
+          YOUTUBE_API_KEY=${{ secrets.YOUTUBE_API_KEY }}
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ACCESS_TOKEN=${{ secrets.YT_ACCESS_TOKEN }}
+          EOF
+
+      - name: Run pipeline (trend -> script -> voice -> video -> YouTube)
+        run: python scripts/pipeline.py --count "${{ github.event.inputs.count || '1' }}"
+        env:
+          PYTHONUNBUFFERED: "1"
