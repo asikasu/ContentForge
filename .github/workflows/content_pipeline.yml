@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   pipeline:
-    name: Generate & Upload to YouTube
+    name: Generate content for editorial review
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -57,7 +57,8 @@ jobs:
           YT_ACCESS_TOKEN=${{ secrets.YT_ACCESS_TOKEN }}
           EOF
 
-      - name: Run pipeline (trend -> script -> voice -> video -> YouTube)
+      - name: Run pipeline (trend -> script -> voice -> video; no publication)
         run: python scripts/pipeline.py --count "${{ github.event.inputs.count || '1' }}"
         env:
           PYTHONUNBUFFERED: "1"
+          PYTHONUTF8: "1"

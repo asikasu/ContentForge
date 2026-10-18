@@ -18,6 +18,7 @@ async def generate(text=None, voice="en-US-AriaNeural", output=None):
     if output is None:
         output = os.path.join(BASE_DIR, "output", "voice.mp3")
 
+    os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
     communicate = edge_tts.Communicate(text, voice=voice)
     await communicate.save(output)
     print(f"Voice saved to: {output}")

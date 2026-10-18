@@ -1,10 +1,16 @@
-google-generativeai>=0.3.0
-edge-tts>=6.1.0
-moviepy>=1.0.3
-python-dotenv>=1.0.0
-requests>=2.31.0
-pytrends>=4.9.0
-google-api-python-client>=2.100.0
-google-auth>=2.23.0
-google-auth-oauthlib>=1.1.0
-google-auth-httplib2>=0.1.1
+# Runtime dependencies are deliberately pinned.  Update them together in a
+# reviewed dependency-maintenance change, then run the test suite on Windows
+# and Linux before merging.
+google-generativeai==0.8.5
+edge-tts==6.1.19
+moviepy==2.1.2
+imageio-ffmpeg==0.5.1
+python-dotenv==1.0.1
+requests==2.32.3
+pytrends==4.9.2
+google-api-python-client==2.156.0
+google-auth==2.37.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+# Imported by scripts/visual_agent.py; previously absent from the manifest.
+internetarchive==5.5.0
